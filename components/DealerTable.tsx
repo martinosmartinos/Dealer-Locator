@@ -125,7 +125,7 @@ export default function DealerTable({ dealers, loading, onEdit, onDelete }: Prop
         </table>
       </div>
 
-      {/* Mobile Cards */}
+      {/* Mobile Cards - iphone view */}
       <div className="md:hidden divide-y divide-gray-200">
         {dealers.map((dealer) => (
           <div key={dealer.id} className="p-4">
