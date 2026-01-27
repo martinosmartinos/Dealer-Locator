@@ -117,7 +117,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Error creating dealer:', error);
     return NextResponse.json(
-      { success: false, error: 'Failed to create dealer' },
+      { success: false, error: 'Failed to create dealer', details: error instanceof Error ? error.message : 'Unknown error' },
       { status: 500 }
     );
   }
