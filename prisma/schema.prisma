@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// For local development: SQLite
+// For production (Vercel): Change to postgresql and update DATABASE_URL
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Dealer {
+  id          String   @id @default(cuid())
+  name        String   // Bedrijfsnaam
+  street      String   // Straatnaam
+  houseNumber String   // Huisnummer
+  postalCode  String   // Postcode
+  city        String   // Plaatsnaam
+  country     String   @default("Netherlands") // Land
+  email       String?  // E-mail
+  phone       String   // Telefoonnummer
+  website     String?  // Website
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([city])
+  @@index([postalCode])
+  @@index([name])
+}
